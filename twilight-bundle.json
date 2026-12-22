@@ -4120,18 +4120,18 @@
             "path": "templates.nasaq",
             "category_id": 814202285,
             "primary_color": "#101014",
-            "thumbnail": null,
-            "public_preview_url": "https://salla.design/preview/s/re1z4bxdszef/nasaq",
-            "is_default": true
+            "thumbnail": "templates-thumbs/5f79e7d6-62a7-40a2-b12d-1a6a5988cb62.jpg",
+            "is_default": true,
+            "public_preview_url": "https://salla.design/preview/s/re1z4bxdszef/nasaq"
         },
         {
             "id": "605cc08e-57b1-46eb-ace2-d6c52dd52d4e",
             "path": "templates.wasl",
             "category_id": 814202285,
             "primary_color": "#b8945f",
-            "thumbnail": null,
-            "public_preview_url": "https://salla.design/preview/s/re1z4bxdszef/wasl",
-            "is_default": false
+            "thumbnail": "templates-thumbs/605cc08e-57b1-46eb-ace2-d6c52dd52d4e.jpg",
+            "is_default": false,
+            "public_preview_url": "https://salla.design/preview/s/re1z4bxdszef/wasl"
         }
     ]
 }
