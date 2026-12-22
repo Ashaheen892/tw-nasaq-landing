@@ -94,9 +94,6 @@ const LIGHT = "--ink:#101014; --ink-soft:#2a2a30; --ivory:#f7f4ef; --sand:#e8dfd
 html[data-lp-editing="0"] .nq-empty, html[data-lp-editing="0"] .nq-hint { display: none !important; }
 .nq-host { display: block; width: 100%; min-width: 0; container-type: inline-size; }
 body:has(.nq-host) { background: #f7f4ef; }
-html.nq-mode-light { ${LIGHT} }
-html.nq-mode-dark { ${DARK} }
-html.nq-mode-dark body:has(.nq-host) { background: #0e0d0b; }
 .component-card:has(> .nq-host:not(:empty)) { min-height: 0; }
 .nq-root {
   ${LIGHT}
@@ -105,13 +102,8 @@ html.nq-mode-dark body:has(.nq-host) { background: #0e0d0b; }
   display: block; box-sizing: border-box; color: var(--ink); font-family: var(--font-main, inherit); font-weight: 300; line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
-html.nq-kit-font .nq-root { --serif:'Amiri',"Times New Roman",serif; --sans:'Almarai',system-ui,sans-serif; font-family: var(--sans); }
 .nq-root.nq-light { ${LIGHT} }
-.nq-root.nq-dark, html.nq-mode-dark .nq-root.nq-auto { ${DARK} }
-@media (prefers-color-scheme: dark) {
-  html:not(.nq-mode-light) body:has(.nq-host) { background: #0e0d0b; }
-  html:not(.nq-mode-light) .nq-root.nq-auto { ${DARK} }
-}
+.nq-root.nq-dark { ${DARK} }
 .nq-root *, .nq-root *::before, .nq-root *::after { box-sizing: border-box; }
 .nq-root img { max-width: 100%; display: block; }
 .nq-root a { color: inherit; text-decoration: none; }

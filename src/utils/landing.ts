@@ -55,7 +55,12 @@ export async function fetchProduct(id: string | number | null | undefined): Prom
 
 export function money(amount: number): string {
   const api = (window as any).Salla;
-  return api?.money ? api.money(amount) : String(amount);
+  const raw = api?.money ? String(api.money(amount)) : String(amount);
+  if (!/[<&]/.test(raw)) return raw;
+  const riyal = /sicon-sar/.test(raw);
+  const label = raw.replace(/<[^>]*>/g, " ").replace(/&#?\w+;/g, " ").replace(/\s+/g, " ").trim();
+  if (!riyal) return label;
+  return `${label} ${document.documentElement.lang?.startsWith("en") ? "SAR" : "\u0631.\u0633"}`;
 }
 
 export function mainButton(): { text: string; url: string } {
@@ -88,33 +93,7 @@ export function renderCta(labelValue: unknown, fallbackUrl = "", tone: "solid" |
   return html`<a class=${cls} href=${href}>${label}</a>`;
 }
 
-const TONE_KEY = "nq-landing-tone";
-
-export function applyTone(mode: "light" | "dark"): void {
-  document.documentElement.classList.remove("nq-mode-light", "nq-mode-dark");
-  document.documentElement.classList.add(mode === "dark" ? "nq-mode-dark" : "nq-mode-light");
-  try {
-    localStorage.setItem(TONE_KEY, mode);
-  } catch {
-    /* private mode */
-  }
-  window.dispatchEvent(new CustomEvent("nq-tone"));
-}
-
-export function currentTone(): "light" | "dark" {
-  return document.documentElement.classList.contains("nq-mode-dark") ? "dark" : "light";
-}
-
-export function savedTone(): "light" | "dark" | "" {
-  try {
-    const saved = localStorage.getItem(TONE_KEY);
-    return saved === "dark" || saved === "light" ? saved : "";
-  } catch {
-    return "";
-  }
-}
-
-/** `auto` follows the header toggle. `light` and `dark` pin the section. */
+/** `auto` renders light. `dark` pins a dark section. */
 export function schemeOf(cfg: Record<string, any>): string {
   const scheme = String(unwrapValue(cfg.color_scheme) || "auto");
   if (scheme === "dark") return "nq-dark";
